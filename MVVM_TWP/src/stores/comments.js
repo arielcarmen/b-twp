@@ -2,11 +2,23 @@ import {defineStore} from "pinia";
 import {ref} from "vue";
 
 export const useCommentStore = defineStore('comment', () =>{
-  // const postId = ref(null)
   const comments = ref([]);
-  const comment_content = ref(null);
+  const comment = ref(null)
+  const isLoading = ref(false)
 
-  async function getComments(postId){
+  async function getComments(){
+    try {
+      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments`);
+      if (!response.ok){
+        throw new Error("Cannot fetch comments")
+      }
+      comments.value = await response.json();
+    } catch (e) {
+      console.log(e.message)
+    }
+  }
+
+  async function getCommentsByPost(postId){
     try {
       const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments?post=${postId}`);
       if (!response.ok){
@@ -78,6 +90,5 @@ export const useCommentStore = defineStore('comment', () =>{
     }
   }
 
-
-  return { comments, comment_content, getComments, addComment, updateComment, deleteComment }
+  return { comments, comment, isLoading, getComments, addComment, updateComment, deleteComment, getCommentsByPost }
 })
