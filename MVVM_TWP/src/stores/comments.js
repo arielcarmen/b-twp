@@ -6,7 +6,9 @@ const toast = useToast()
 export const useCommentStore = defineStore('comment', () =>{
   const comments = ref([]);
   const comment = ref(null)
+  const commentContent = ref('')
   const isLoading = ref(false)
+  const showComments = ref(true)
 
   async function getComments(){
     try {
@@ -50,6 +52,9 @@ export const useCommentStore = defineStore('comment', () =>{
           throw new Error("Cannot create comment")
         }
       } else {
+        let newComment = await response.json();
+        comments.value.unshift(newComment);
+        commentContent.value = ""
         toast.success("Comment posted !")
       }
     } catch (e) {
@@ -101,6 +106,7 @@ export const useCommentStore = defineStore('comment', () =>{
           throw new Error("An error occured during deletion")
         }
       } else {
+        comments.value = comments.value.filter(comment => comment.id !== commentId)
         toast.success("Comment deleted !")
       }
     } catch (e) {
@@ -108,5 +114,5 @@ export const useCommentStore = defineStore('comment', () =>{
     }
   }
 
-  return { comments, comment, isLoading, getComments, addComment, updateComment, deleteComment, getCommentsByPost }
+  return { comments, comment, commentContent, isLoading, showComments, getComments, addComment, updateComment, deleteComment, getCommentsByPost }
 })
