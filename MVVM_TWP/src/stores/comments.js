@@ -1,6 +1,8 @@
 import {defineStore} from "pinia";
 import {ref} from "vue";
+import {useToast} from "vue-toastification";
 
+const toast = useToast()
 export const useCommentStore = defineStore('comment', () =>{
   const comments = ref([]);
   const comment = ref(null)
@@ -8,7 +10,7 @@ export const useCommentStore = defineStore('comment', () =>{
 
   async function getComments(){
     try {
-      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments`);
+      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments?per_page=100`);
       if (!response.ok){
         throw new Error("Cannot fetch comments")
       }
@@ -20,7 +22,7 @@ export const useCommentStore = defineStore('comment', () =>{
 
   async function getCommentsByPost(postId){
     try {
-      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments?post=${postId}`);
+      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments?post=${postId}&per_page=100`);
       if (!response.ok){
         throw new Error("Cannot fetch comments")
       }
@@ -30,11 +32,8 @@ export const useCommentStore = defineStore('comment', () =>{
     }
   }
 
-  async function addComment(postId, commentContent){
-    let comment = JSON.stringify({
-      content: commentContent,
-      post: postId
-    })
+  async function addComment(comment){
+    let commentToAdd = JSON.stringify(comment)
     try {
       const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments`, {
         method: 'post',
@@ -42,31 +41,43 @@ export const useCommentStore = defineStore('comment', () =>{
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${import.meta.env.VITE_API_TOKEN}`
         },
-        body: comment,
+        body: commentToAdd,
       })
       if (!response.ok){
-        throw new Error("Cannot create comment")
+        if (response.status === 409) {
+          toast.error("You already said this !")
+        } else {
+          throw new Error("Cannot create comment")
+        }
+      } else {
+        toast.success("Comment posted !")
       }
     } catch (e) {
       console.log(e.message)
     }
   }
 
-  async function updateComment(commentId, commentContent){
-    let comment = JSON.stringify({
-      content: commentContent
-    })
+  async function updateComment(comment){
+    let commentToUpdate = JSON.stringify(
+      comment
+    )
     try {
-      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments/${commentId}`, {
+      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments/${comment.id}`, {
         method: 'put',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${import.meta.env.VITE_API_TOKEN}`
         },
-        body: comment,
+        body: commentToUpdate,
       })
       if (!response.ok){
-        throw new Error("Cannot update comment")
+        if ( response.status === 404 ){
+          toast.error("Cannot find your comment")
+        } else {
+          throw new Error("Cannot update comment")
+        }
+      } else {
+        toast.success("Your comment has been updated")
       }
     } catch (e) {
       console.log(e.message)
@@ -82,9 +93,16 @@ export const useCommentStore = defineStore('comment', () =>{
         },
       })
       if (!response.ok){
-        throw new Error("Cannot delete comment")
+        if ( response.status === 404 ){
+          toast.error("Cannot find your comment !")
+        } else if ( response.status === 410 ){
+          toast.error("This comment has already been deleted !")
+        } else {
+          throw new Error("An error occured during deletion")
+        }
+      } else {
+        toast.success("Comment deleted !")
       }
-      await this.getComments()
     } catch (e) {
       console.log(e.message)
     }
