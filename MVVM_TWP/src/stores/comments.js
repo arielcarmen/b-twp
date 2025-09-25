@@ -5,9 +5,10 @@ import {useToast} from "vue-toastification";
 const toast = useToast()
 export const useCommentStore = defineStore('comment', () =>{
   const comments = ref([]);
-  const comment = ref(null)
+  const actualComment = ref(null)
   const commentContent = ref('')
-  const isLoading = ref(false)
+  const isLoading = ref(false);
+  const isEditing = ref(false)
   const showComments = ref(true)
 
   async function getComments(){
@@ -67,6 +68,7 @@ export const useCommentStore = defineStore('comment', () =>{
       comment
     )
     try {
+      isEditing.value = true
       const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments/${comment.id}`, {
         method: 'put',
         headers: {
@@ -82,10 +84,18 @@ export const useCommentStore = defineStore('comment', () =>{
           throw new Error("Cannot update comment")
         }
       } else {
+        let updatedComment = await response.json();
         toast.success("Your comment has been updated")
+        for (let i = 0; i < comments.value.length; i++) {
+          if (comments.value[i].id === updatedComment.id){
+            comments.value.splice(i, 1, updatedComment)
+          }
+        }
       }
     } catch (e) {
       console.log(e.message)
+    } finally {
+      isEditing.value = false
     }
   }
 
@@ -114,5 +124,12 @@ export const useCommentStore = defineStore('comment', () =>{
     }
   }
 
-  return { comments, comment, commentContent, isLoading, showComments, getComments, addComment, updateComment, deleteComment, getCommentsByPost }
-})
+  function reformatedContent(comment){
+    return comment.content.rendered.replace(/<[^>]*>?/gm, '')
+  }
+
+  return { comments, actualComment, commentContent, isLoading, isEditing, showComments, getComments, addComment, updateComment, deleteComment, getCommentsByPost, reformatedContent }
+}, {
+    persist: true,
+  },
+)

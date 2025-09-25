@@ -34,6 +34,18 @@ function addComment(){
   }
 }
 
+function updateComment(comment){
+  if (comment.content.trim().length > 0){
+    let updatedComment = {
+      content: comment.content,
+      id: comment.id
+    }
+    store.updateComment(updatedComment)
+  } else {
+    toast.error("Empty comment !")
+  }
+}
+
 const deleteAlert = (commentId) => {
   Swal.fire({
     title: "Are you sure?",
@@ -63,32 +75,33 @@ const chevronSrc = computed(() => {
 </script>
 
 <template>
-  <div class="pb-4">
-    <div class="flex flex-row p-2 gap-2">
-      <button class="p-1 border-1 border-gray-300 bg-white rounded-3xl font-bold" @click="toggleComments">
-        <img width="12" :src="chevronSrc" alt="toggle-comments-icon">
-      </button>
-      <p>{{ store.comments.length }} comments</p>
+  <div class="pb-4 bg-white rounded-2xl">
+    <div class="flex flex-row justify-between">
+      <div class="flex flex-row p-2 gap-2">
+        <button class="p-1 border-1 border-gray-300 bg-white rounded-full font-bold" @click="toggleComments">
+          <img width="12" :src="chevronSrc" alt="toggle-comments-icon">
+        </button>
+        <img src="@/assets/icons/comment.png" alt="comments-icon">
+        <p>{{ store.comments.length }} comments</p>
+      </div>
     </div>
+    <form class="px-8 flex flex-col justify-start gap-2 mt-3" v-show="store.actualComment === null">
+      <textarea v-model="store.commentContent" name="comment" id="comment" type="text"  placeholder="Write your comment here..." rows="3" class="outline-blue-400 outline-1 rounded-md p-2"></textarea>
+      <button class="bg-blue-500 rounded-md py-1 px-2 text-white max-w-min font-bold disabled:bg-gray-500" @click.prevent="addComment"
+              :disabled="store.commentContent.trim().length === 0">
+        Comment
+      </button>
+    </form>
     <Transition name="fade">
       <div v-if="store.showComments">
         <div v-if="store.comments.length === 0">
           <p class="text-2xl text-gray-600 text-center p-2">No comment posted... </p>
         </div>
-        <div v-else class="bg-gray-500">
-          <div v-for="com in store.comments" :key="com.id">
-            <CommentCard :comment=com @delete-comment="deleteAlert"/>
-          </div>
+        <div v-else class="">
+          <CommentCard v-for="com in store.comments" :key="com.id" :comment=com @delete-comment="deleteAlert" @update-comment="updateComment"/>
         </div>
       </div>
     </Transition>
-    <form class="px-8 flex flex-col justify-start gap-4 mt-3">
-      <textarea v-model="store.commentContent" name="comment" id="comment" type="text"  placeholder="Write comment here..." rows="5" class="outline-blue-400 outline-1 rounded-md p-2"></textarea>
-      <button class="bg-blue-500 rounded-md py-1 px-2 text-white max-w-min font-bold disabled:bg-gray-500" @click.prevent="addComment"
-      :disabled="store.commentContent.trim().length === 0">
-        Comment
-      </button>
-    </form>
   </div>
 </template>
 
