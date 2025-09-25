@@ -1,11 +1,11 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-
+import { useToast } from 'vue-toastification'
 export const useCategoryStore = defineStore('storeCategory', () => {
   const categories = ref([])
   const category = ref(null)
   const error = ref(null)
-
+  const toast = useToast()
   const getCategories = async () => {
     try {
       const response = await fetch(`${import.meta.env.VITE_BASE_URL}/categories`)
@@ -42,8 +42,11 @@ export const useCategoryStore = defineStore('storeCategory', () => {
         throw new Error(`HTTP error! status ${response.status}`)
       }
       categories.value.push(data)
+      getCategories()
+      toast.success("add successfully")
     } catch (err) {
       error.value = err instanceof Error ? err.message : 'Unknown error occurred'
+      toast.error('error !')
     }
   }
   const updateCategories = async (id, data_name) => {
@@ -56,15 +59,17 @@ export const useCategoryStore = defineStore('storeCategory', () => {
         },
         body: JSON.stringify(data_name),
       })
+      getCategories()
+      toast.success("update successfully")
       // categories.value = await response.json()
       // const index = categories.value.findIndex((n) => n.id === id)
       // if (index !== -1) {
       //   categories.value[index] = data.data_name
       // }
-      getCategories()
 
     } catch (err) {
       error.value = err instanceof Error ? err.message : 'Unknown error occurred'
+      toast.error('error !')
     }
   }
   const deleteCategories = async (id) => {
@@ -77,8 +82,10 @@ export const useCategoryStore = defineStore('storeCategory', () => {
         },
       })
       getCategories()
+      VueSweetalert2()
     } catch (err) {
       error.value = err instanceof Error ? err.message : 'Unknown error occurred'
+      toast.error('error !')
     }
   }
 

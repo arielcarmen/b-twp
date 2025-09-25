@@ -16,10 +16,16 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="category in storeCategory.categories" :key="category.id" class="!text-black !text-xl p-2">
+        <tr
+          v-for="category in storeCategory.categories"
+          :key="category.id"
+          class="!text-black !text-xl p-2"
+        >
           <td>{{ category.name }}</td>
           <td class="text-blue-500" @click="editCategory(category)"><button>update</button></td>
-          <td class="text-red-500" @click="storeCategory.deleteCategories(category.id)"><button>delete</button></td>
+          <td class="text-red-500" @click="storeCategory.deleteCategories(category.id)">
+            <button>delete</button>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -45,7 +51,7 @@ onMounted(() => storeCategory.getCategories())
 watch(
   storeCategory.categories,
   (newValue) => {
-    storeCategory.getCategories()
+    storeCategory.getCategories = newValue
   },
   { deep: true },
 )
@@ -67,6 +73,4 @@ const updateCategory = (id) => {
   }
   storeCategory.updateCategories(id, dataCategory)
 }
-
-
 </script>
