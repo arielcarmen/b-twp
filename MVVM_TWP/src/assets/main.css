@@ -3,11 +3,16 @@
 #app {
   /* max-width: 1280px; */
   margin: 0 auto;
-  padding: 2rem;
+  background: url('/src/assets/wmremove-transformed.jpeg');
+  background-repeat: no-repeat;
+  background-size: cover;
   overflow: auto;
-  background-color: #F6F5FA;
+  /* background-color: #F6F5FA; */
   font-weight: normal;
+  height: 100vb;
+  padding:5%;
 }
+
 /*
 a,
 .green {

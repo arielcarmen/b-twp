@@ -1,8 +1,8 @@
 <template>
   <main class="w-full">
-    <div class="flex items-start">
-      <div class="" v-for="category in storeCategory.categories" :key="category.id">
-        <Category :category_props="category" :color="getColor()"/>
+    <div class="flex items-start space-x-10 ">
+      <div class="category " v-for="category in storeCategory.categories" :key="category.id">
+        <Category class=" " :category_props="category" :color="getColor()"/>
       </div>
       <div class="addButton !w-[380px] shrink-0 m-10 text-center py-4 px-7 rounded-xl text-xl bg-white">
         <i class="fa-solid fa-plus font-black" v-if="!isShow" @click="isShow=true"></i>
@@ -49,18 +49,23 @@ const colors = ["orange","blue", "green", "purple", "teal","amber","cyan","yello
 
 const categoryColors = ref({})
 
-const getColor = () => {
+const getColor = (chosen) => {
 
-  const random = colors[Math.floor(Math.random() * colors.length)]
+//   const random = colors[Math.floor(Math.random() * colors.length)]
 
-  const chosen = {
-    border: `border-${random}-500`,
-    bg: `bg-${random}-100`,
-    text: `text-${random}-600`,
-  }
 
+// for(let i=1;i<colors.length;i++){
+//   chosen = {
+//     border: `border-${colors[i]}-500`,
+//     bg: `bg-${colors[i]}-100`,
+//     text: `text-${colors[i]}-600`,
+//   }
 
   return chosen
 }
+
+// }
+
+
 console.log(getColor(1))
 </script>

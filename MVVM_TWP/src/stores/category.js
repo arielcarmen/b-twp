@@ -1,11 +1,13 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { useToast } from 'vue-toastification'
+import Swal from 'sweetalert2'
 export const useCategoryStore = defineStore('storeCategory', () => {
   const categories = ref([])
   const category = ref(null)
   const error = ref(null)
   const toast = useToast()
+
   const getCategories = async () => {
     try {
       const response = await fetch(`${import.meta.env.VITE_BASE_URL}/categories`)
@@ -80,9 +82,11 @@ export const useCategoryStore = defineStore('storeCategory', () => {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${import.meta.env.VITE_API_TOKEN}`,
         },
+
       })
+
+
       getCategories()
-      VueSweetalert2()
     } catch (err) {
       error.value = err instanceof Error ? err.message : 'Unknown error occurred'
       toast.error('error !')
