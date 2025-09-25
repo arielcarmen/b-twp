@@ -1,12 +1,9 @@
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
-export const usePostsStore = defineStore('posts', () => {
-  const count = ref(0)
+export const usePostsStore = defineStore('posts', () => {  
   const posts = ref({})
   
-
-  const doubleCount = computed(() => count.value * 2)
 
   async function getPostsByCat(idCat) {
     try {
@@ -23,33 +20,37 @@ export const usePostsStore = defineStore('posts', () => {
 
   async function getPosts() {
     try {
-      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/posts`)
+
+      const response = await fetch(`${import.meta.env.VITE_BASE_URL}/posts?per_page=100`)
 
       if (!response.ok) {
         throw new Error('Data not found')
       }
+      posts.value = {};
       const unOrderedPosts = await response.json()
       
-      unOrderedPosts.forEach((post) => {    
-        const idCat = post.categories[0];  
-        if ( idCat in posts.value) {
-            posts.value[idCat].push(post);
-        }else{
-            posts.value[idCat] = [post];
-        }       
-      })      
+      unOrderedPosts.forEach((post) => {
+        
+        const idCat = post.categories[0]        
+        if (idCat in posts.value) {
+          posts.value[idCat].push(post)
+        } else {
+          posts.value[idCat] = [post]
+        }
+      })
     } catch (error) {
       console.log(error)
     }
   }
   async function createPost(post, idCat) {
     try {
+      console.log(posts.value)
       const response = await fetch(`${import.meta.env.VITE_BASE_URL}/posts`, {
         method: 'POST',
         body: JSON.stringify({
           title: post.title.toString(),
           content: post.content.toString(),
-          categories: post.idCat,
+          categories: idCat,
           status: 'publish',
         }),
         headers: {
@@ -63,8 +64,12 @@ export const usePostsStore = defineStore('posts', () => {
       } else if (response.status == '500') {
         throw new Error('  Could not create ressource  ')
       } else if (response.status == '201') {
-        /* getPostsByCat() */
-        console.log(response)
+        const newPost = await response.json()        
+        if (posts.value[idCat]) {            
+            posts.value[idCat].unshift(newPost)        
+        }else{
+            posts.value[idCat] = [newPost]
+        }
       }
     } catch (error) {
       console.log(error)
@@ -78,6 +83,7 @@ export const usePostsStore = defineStore('posts', () => {
         body: JSON.stringify({
           title: post.title.toString(),
           content: post.content.toString(),
+          status: 'publish',
         }),
         headers: {
           'Content-type': 'application/json; charset=UTF-8',
@@ -89,9 +95,10 @@ export const usePostsStore = defineStore('posts', () => {
         throw new Error(' Invalid query ')
       } else if (response.status == '500') {
         throw new Error('  Could not create ressource  ')
-      } else if (response.status == '201') {
-        posts.value[idCat] = posts.value[idCat].filter(post => post.id != id)
-        console.log(response)
+      } else if (response.status == '200') {        
+        /* console.log(posts.value[idCat]) */
+        posts.value[idCat] = posts.value[idCat].filter((oldPost) => oldPost.id != post.id)
+        posts.value[idCat].unshift(await response.json())
       }
     } catch (error) {
       console.log(error)
@@ -117,12 +124,14 @@ export const usePostsStore = defineStore('posts', () => {
       } else if (response.status == '500') {
         throw new Error('  Could not create ressource  ')
       } else if (response.status == '200') {
-        posts.value[idCat] = posts.value[idCat].filter(post => post.id != id)        
+        posts.value[idCat] = posts.value[idCat].filter((post) => post.id != id)
       }
     } catch (error) {
       console.log(error)
     }
   }
 
-  return { posts, doubleCount, getPostsByCat, getPosts, createPost, updatePost, deletePost }
+  return { posts, getPostsByCat, getPosts, createPost, updatePost, deletePost }
+}, {
+    persist: true
 })

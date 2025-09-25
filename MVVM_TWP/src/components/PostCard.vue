@@ -1,22 +1,25 @@
 <template>
-    <p :contenteditable="editable">
-        {{ title }}
-    </p>
-    
-    <p class="fifty-chars" :contenteditable="editable">
-       {{ plainContent }}
-    </p>
+
 
     <div v-if="!editable">
+        <p>
+            {{ post.title }}
+        </p>
+
+        <p class="fifty-chars">
+            {{ post.content }}
+        </p>
         <button @click="editable = !editable"> Edit </button>
         <button @click="postsStore.deletePost(postId, categoryId)"> Delete </button>
     </div>
     <div v-else>
-        <button @click="editable = !editable"> Annuler </button>
-        <button @click="{postsStore.updatePost(postId, categoryId); editable = !editable }"> Enregistrer </button>
+        <input type="text" v-model="post.title"><br>
+        <input type="text" v-model="post.content"><br>
+        <button @click="cancel()"> Annuler </button>
+        <button @click="update()"> Enregistrer </button>
     </div>
-    
-    
+
+
 </template>
 
 <script setup>
@@ -24,30 +27,50 @@ import { onMounted, ref } from 'vue';
 import { usePostsStore } from '@/stores/posts';
 
 const postsStore = usePostsStore()
-const plainContent = ref("")
 const editable = ref(false);
 
 const props = defineProps({
     postId: Number,
     categoryId: Number,
-    title: String,    
+    title: String,
     content: String
 })
 
-
-
-onMounted(() => {
-    let regex = /(<([^>]+)>)/ig;
-    plainContent.value = props.content.replace("&#8217;", "'")
-    plainContent.value = plainContent.value.replace("&#8221;", '"')
-    plainContent.value = plainContent.value.replace(regex, "")
+const post = ref({
+    id: props.postId,
+    title: props.title,
+    content: ""
 })
 
+
+const removeHtmlTag = (withTag) => {
+    let regex = /(<([^>]+)>)/ig;
+    let withoutTag;
+    withoutTag = withTag.replace("&#8217;", "'");
+    withoutTag = withoutTag.replace("&#8221;", '"');
+    withoutTag = withoutTag.replace(regex, "");
+    return withoutTag;
+}
+
+onMounted(() => {
+    post.value.content = removeHtmlTag(props.content);
+})
+
+const cancel = () => {
+    editable.value = !editable.value;
+    post.value.title = props.title;
+    post.value.content = removeHtmlTag(props.content);
+
+}
+
+const update = () => {
+    postsStore.updatePost(post.value, props.categoryId); 
+    editable.value = !editable.value;
+}
 
 </script>
 
 <style>
-
 .fifty-chars {
     width: 30ch;
     overflow: hidden;
@@ -55,9 +78,8 @@ onMounted(() => {
     text-overflow: ellipsis;
 }
 
-p[contenteditable="true"]{
-    
-    border: solid 1px;    
-}
+p[contenteditable="true"] {
 
+    border: solid 1px;
+}
 </style>
