@@ -95,10 +95,13 @@ export const usePostsStore = defineStore('posts', () => {
         throw new Error(' Invalid query ')
       } else if (response.status == '500') {
         throw new Error('  Could not create ressource  ')
-      } else if (response.status == '200') {        
-        /* console.log(posts.value[idCat]) */
-        posts.value[idCat] = posts.value[idCat].filter((oldPost) => oldPost.id != post.id)
-        posts.value[idCat].unshift(await response.json())
+      } else if (response.status == '200') {
+        const index = posts.value[idCat].findIndex(oldPost => oldPost.id == post.id);
+        console.log(index)
+        posts.value[idCat][index] = await response.json()
+        
+        /* posts.value[idCat][index].content = post.content
+        posts.value[idCat].unshift() */
       }
     } catch (error) {
       console.log(error)
