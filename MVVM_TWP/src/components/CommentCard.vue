@@ -1,5 +1,6 @@
 <script setup>
 import Swal from 'sweetalert2';
+import {ref} from "vue";
 const props = defineProps({
   comment: {
     type: Object,
@@ -7,6 +8,7 @@ const props = defineProps({
   }
 })
 
+const isEditing = ref(false)
 const emits = defineEmits()
 
 function formatDate(commentDate) {
@@ -44,6 +46,10 @@ function dateInterval(commentDate){
 
 function deleteComment(){
   emits('delete-comment', props.comment.id)
+}
+
+function updateComment(){
+  emits('update-comment', props.comment)
 }
 
 </script>
