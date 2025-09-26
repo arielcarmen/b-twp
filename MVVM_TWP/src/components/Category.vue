@@ -28,7 +28,7 @@
                 props.color?.bg,
             ]">
                 <h2 class="first-letter:uppercase">{{ props.category_props.name }}</h2>
-                <span class="rounded-full bg-white/20 px-2 text-sm">{{ count }}</span>
+                <span class="rounded-full bg-white/20 px-2 text-sm">{{ props.category_props.count }}</span>
             </div>
             <div class="max-h-[300px] space-y-3 overflow-y-auto">
 
@@ -110,6 +110,7 @@ const postsStore = usePostsStore()
 const id = props.category_props.id
 const count = props.category_props.count
 
+console.log(props.category_props)
 
 
 
