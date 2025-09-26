@@ -35,7 +35,7 @@
             </div>
             <div class="flex items-center space-x-5">
                 <button class=" hover:bg-blue-100 w-40 border rounded-full px-2 border-blue-700 text-blue-500" @click="cancel()"> Cancel </button>
-                <button class=" hover:bg-red-100 w-40 border rounded-full px-2 border-orange-700 text-orange-500" @click="update()"> Save </button>
+                <button :disabled="(post.title.trim().length === 0 || post.content.trim().length === 0)" class=" hover:bg-red-100 w-40 border rounded-full px-2 border-orange-700 text-orange-500 disabled:border-gray-100 disabled:text-gray-400" @click="update()"> Save </button>
             </div>       
         </div>
     </div>

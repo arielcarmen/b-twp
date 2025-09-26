@@ -126,6 +126,7 @@ export const usePostsStore = defineStore(
         confirmButtonText: 'Yes, delete it!',
       }).then(async (result) => {
         if (result.isConfirmed) {
+          const toast = useToast()
           try {
             const response = await fetch(`${import.meta.env.VITE_BASE_URL}/posts/${id}`, {
               method: 'DELETE',
@@ -140,16 +141,14 @@ export const usePostsStore = defineStore(
             })
 
             if (response.status == '400') {
+                toast.error('Bad request. Check your parameters')
               throw new Error(' Invalid query ')
             } else if (response.status == '500') {
-              throw new Error('  Could not create ressource  ')
+                toast.error('Could not delete post')
+              throw new Error('  Could not delete ressource  ')
             } else if (response.status == '200') {
               posts.value[idCat] = posts.value[idCat].filter((post) => post.id != id)
-              Swal.fire({
-                title: 'Deleted!',
-                text: 'Your post has been deleted.',
-                icon: 'success',
-              })
+              toast.success("Post deleted successfully")
             }
           } catch (error) {
             console.log(error)
