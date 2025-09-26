@@ -16,6 +16,11 @@ const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
 app.use(pinia)
 app.use(VueSweetalert2);
-app.use(Toast);
+app.use(Toast, {
+  transition: "Vue-Toastification__fade",
+  maxToasts: 3,
+  newestOnTop: true,
+  timeout: 3000
+});
 app.use(router)
 app.mount('#app')
