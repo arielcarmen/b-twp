@@ -1,12 +1,22 @@
 @import './base.css';
 
 #app {
-  max-width: 1280px;
+  /* max-width: 1280px; */
   margin: 0 auto;
-  padding: 2rem;
+  background: url('/src/assets/wmremove-transformed.jpeg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  overflow: auto hidden;
+  /* background-color: #F6F5FA; */
   font-weight: normal;
+  height: 100vb;
+
+  scrollbar-width: thin;
+  scrollbar-color: #f1f1f1 !important;
+
 }
 
+/*
 a,
 .green {
   text-decoration: none;
@@ -32,4 +42,4 @@ a,
     grid-template-columns: 1fr 1fr;
     padding: 0 2rem;
   }
-}
+} */
