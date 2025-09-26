@@ -128,7 +128,7 @@
               class="border-3 my-2 border-cyan-600 rounded-lg outline-none !text-lg w-full py-1.5 px-3 text-gray-900 focus:outline-none sm:text-sm/6"
             />
             <div class=" flex justify-between items-center">
-              <button type="submit" class="bg-cyan-600 w-auto text-white px-5 py-1 rounded-lg">Add</button>
+              <button type="submit" class="bg-cyan-600 w-auto text-white px-5 py-1 rounded-lg disabled:bg-gray-500" :disabled="form.name.trim().length===0">Add</button>
               <button @click="isShow=false" type="reset"><i class="fa-solid fa-circle-xmark text-gray-900 text-2xl"></i></button>
             </div>
           </form>
@@ -145,6 +145,7 @@ import { onMounted, watch, ref } from 'vue'
 const storeCategory = useCategoryStore()
 
 const isShow = ref(false)
+
 const form = ref({
   name: '',
 })
