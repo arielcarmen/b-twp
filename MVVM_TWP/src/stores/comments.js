@@ -59,6 +59,7 @@ export const useCommentStore = defineStore('comment', () =>{
         toast.success("Comment posted !")
       }
     } catch (e) {
+      toast.error("Cannot post your comment. Check your internet connexion...")
       console.log(e.message)
     }
   }
@@ -86,6 +87,7 @@ export const useCommentStore = defineStore('comment', () =>{
       } else {
         let updatedComment = await response.json();
         toast.success("Your comment has been updated")
+        actualComment.value = null
         for (let i = 0; i < comments.value.length; i++) {
           if (comments.value[i].id === updatedComment.id){
             comments.value.splice(i, 1, updatedComment)
@@ -93,6 +95,7 @@ export const useCommentStore = defineStore('comment', () =>{
         }
       }
     } catch (e) {
+      toast.error("Cannot update comment. Check your internet connexion...")
       console.log(e.message)
     } finally {
       isEditing.value = false
@@ -120,6 +123,7 @@ export const useCommentStore = defineStore('comment', () =>{
         toast.success("Comment deleted !")
       }
     } catch (e) {
+      toast.error("Cannot delete comment. Check your internet connexion...")
       console.log(e.message)
     }
   }

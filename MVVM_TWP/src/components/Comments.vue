@@ -143,7 +143,6 @@ const chevronSrc = computed(() => {
   top: 0;
   background-color: #333;
   border-radius: 100%;
-
   -webkit-animation: sk-bounce 2.0s infinite ease-in-out;
   animation: sk-bounce 2.0s infinite ease-in-out;
 }
