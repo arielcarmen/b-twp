@@ -25,6 +25,7 @@ export const useCommentStore = defineStore('comment', () =>{
 
   async function getCommentsByPost(postId){
     try {
+      isLoading.value = true
       const response = await fetch(`${import.meta.env.VITE_BASE_URL}/comments?post=${postId}&per_page=100`);
       if (!response.ok){
         throw new Error("Cannot fetch comments")
@@ -32,6 +33,8 @@ export const useCommentStore = defineStore('comment', () =>{
       comments.value = await response.json();
     } catch (e) {
       console.log(e.message)
+    } finally {
+      isLoading.value = false
     }
   }
 
