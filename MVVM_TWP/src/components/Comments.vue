@@ -78,7 +78,7 @@ const chevronSrc = computed(() => {
   <div class="pb-4 bg-white rounded-2xl">
     <div class="flex flex-row justify-between">
       <div class="flex flex-row p-2 gap-2">
-        <button class="p-1 border-1 border-gray-300 bg-white rounded-full font-bold" @click="toggleComments">
+        <button class="p-1 border-1 border-gray-300 bg-white rounded-full font-bold" :disabled="store.isLoading" @click="toggleComments">
           <img width="12" :src="chevronSrc" alt="toggle-comments-icon">
         </button>
         <img src="@/assets/icons/comment.png" alt="comments-icon">
@@ -92,16 +92,24 @@ const chevronSrc = computed(() => {
         Comment
       </button>
     </form>
-    <Transition name="fade">
-      <div v-if="store.showComments">
-        <div v-if="store.comments.length === 0">
-          <p class="text-2xl text-gray-600 text-center p-2">No comment posted... </p>
-        </div>
-        <div v-else class="">
-          <CommentCard v-for="com in store.comments" :key="com.id" :comment=com @delete-comment="deleteAlert" @update-comment="updateComment"/>
-        </div>
+    <div v-if="store.isLoading">
+      <div class="spinner">
+        <div class="dot1"></div>
+        <div class="dot2"></div>
       </div>
-    </Transition>
+    </div>
+    <div v-else>
+      <Transition name="fade">
+        <div v-if="store.showComments">
+          <div v-if="store.comments.length === 0">
+            <p class="text-2xl text-gray-600 text-center p-2">No comment posted... </p>
+          </div>
+          <div v-else class="">
+            <CommentCard v-for="com in store.comments" :key="com.id" :comment=com @delete-comment="deleteAlert" @update-comment="updateComment"/>
+          </div>
+        </div>
+      </Transition>
+    </div>
   </div>
 </template>
 
@@ -114,5 +122,54 @@ const chevronSrc = computed(() => {
 }
 .fade-enter-to, .fade-leave-from {
   opacity: 1;
+}
+
+.spinner {
+  margin: 100px auto;
+  width: 40px;
+  height: 40px;
+  position: relative;
+  text-align: center;
+
+  -webkit-animation: sk-rotate 2.0s infinite linear;
+  animation: sk-rotate 2.0s infinite linear;
+}
+
+.dot1, .dot2 {
+  width: 60%;
+  height: 60%;
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  background-color: #333;
+  border-radius: 100%;
+
+  -webkit-animation: sk-bounce 2.0s infinite ease-in-out;
+  animation: sk-bounce 2.0s infinite ease-in-out;
+}
+
+.dot2 {
+  top: auto;
+  bottom: 0;
+  -webkit-animation-delay: -1.0s;
+  animation-delay: -1.0s;
+}
+
+@-webkit-keyframes sk-rotate { 100% { -webkit-transform: rotate(360deg) }}
+@keyframes sk-rotate { 100% { transform: rotate(360deg); -webkit-transform: rotate(360deg) }}
+
+@-webkit-keyframes sk-bounce {
+  0%, 100% { -webkit-transform: scale(0.0) }
+  50% { -webkit-transform: scale(1.0) }
+}
+
+@keyframes sk-bounce {
+  0%, 100% {
+    transform: scale(0.0);
+    -webkit-transform: scale(0.0);
+  } 50% {
+      transform: scale(1.0);
+      -webkit-transform: scale(1.0);
+    }
 }
 </style>
