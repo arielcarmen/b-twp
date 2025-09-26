@@ -15,7 +15,7 @@
     <div class="bg-white w-full shadow-sm rounded-xl">
       <div v-if="!editable" class="rounded-xl p-4 space-y-5 w-full border-l-4 border-blue-700">
         <h3 class="bg-blue-700 rounded-full px-3 w-40 text-center text-white">
-          {{ 'cat' }}
+          {{ categoryName }}
         </h3>
         <h1 class=" text-left font-bold text-2xl">
           {{ post.title }}
@@ -37,7 +37,7 @@
       <div v-else class="rounded-xl p-4 space-y-5 w-full border-l-4 border-orange-700">
 
         <h3 class="bg-orange-500 rounded-full px-3 w-40 text-center text-white">
-          Category name
+          {{ categoryName }}
         </h3>
         <div class="flex flex-col space-y-2">
           <label for="title" class=" font-semibold text-xl">Title</label>
@@ -67,6 +67,7 @@ import { useCategoryStore } from '@/stores/category.js'
 const categoryStore = useCategoryStore()
 const postsStore = usePostsStore()
 const editable = ref(false);
+const categoryName = ref("");
 const props = defineProps({
     postId: Number,
     categoryId: Number,
@@ -80,6 +81,8 @@ const post = ref({
     content: ""
 })
 
+
+
 const removeHtmlTag = (withTag) => {
     let regex = /(<([^>]+)>)/ig;
     let withoutTag;
@@ -91,6 +94,7 @@ const removeHtmlTag = (withTag) => {
 
 onMounted(() => {
     post.value.content = removeHtmlTag(props.content);
+    categoryName.value = categoryStore.categories.find(category => category.id == props.categoryId).name    
 })
 
 const cancel = () => {
