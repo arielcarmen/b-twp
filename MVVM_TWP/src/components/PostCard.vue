@@ -9,11 +9,11 @@
 
             <div class="space-y-3 p-2">
                 <h3 class="font-semibold">
-                    {{ post.title }}
+                    {{ props.title }}
                 </h3>
 
                 <p class=" line-clamp-3 italic">
-                    {{ post.content }}
+                    {{ removeHtmlTag(props.content) }}
                 </p>
             </div>
             <div class="flex justify-between p-2">
@@ -95,17 +95,3 @@ onMounted(() => {
 
 
 </script>
-
-<style>
-.fifty-chars {
-    width: 30ch;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-p[contenteditable="true"] {
-
-    border: solid 1px;
-}
-</style>
