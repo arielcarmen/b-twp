@@ -6,11 +6,14 @@
   background: url('/src/assets/wmremove-transformed.jpeg');
   background-repeat: no-repeat;
   background-size: cover;
-  overflow: auto;
+  overflow: auto hidden;
   /* background-color: #F6F5FA; */
   font-weight: normal;
   height: 100vb;
-  padding:5%;
+
+  scrollbar-width: thin;
+  scrollbar-color: #f1f1f1 !important;
+
 }
 
 /*

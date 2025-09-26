@@ -15,7 +15,7 @@ export default defineConfig({
     'border-blue-500', 'border-green-500', 'border-purple-500',
     'bg-red-100', 'bg-rose-100', 'bg-yellow-100',
     'bg-blue-100', 'bg-green-100', 'bg-purple-100',
-    'bg-orange-100', 'bg-amber-100', 'bg-cyan-100',
+    'bg-orange-800', 'bg-amber-100', 'bg-cyan-100',
     'bg-blue-100', 'bg-green-100', 'bg-purple-100',
     'text-red-600', 'text-rose-600', 'text-yellow-600',
     'text-blue-600', 'text-green-600', 'text-purple-600',
