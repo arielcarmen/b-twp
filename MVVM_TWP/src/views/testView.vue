@@ -1,7 +1,7 @@
 <template>
     <button @click="showPostForm = true"> aDD POST</button>
     <div v-for="post in postsStore.posts[4]" :key="post.id" class=" bg-amber-200">
-        <PostCard v-if="post.id" :categoryId="4" :title="post.title.rendered" :postId="post.id" :content="post.content.rendered" />
+        <PostCard :categoryId="4" :title="post.title.rendered" :postId="post.id" :content="post.content.rendered" />
         <br> <br>
         <!-- <PostDetails :postId="post.id" :categoryId=4 :title="post.title.rendered" :content="post.content.rendered" /> -->
         <br /><br />

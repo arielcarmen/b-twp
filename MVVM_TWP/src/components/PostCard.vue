@@ -1,27 +1,17 @@
 <template>
 
-    <div class=" group bg-white rounded-2xl flex flex-col space-y-3 w-3/4 m-auto justify-center">
+    <div class="relative group postit border-2 border-gray-300 w-full p-5 space-y-1 flex flex-col rounded-xl bg-white shadow-sm">
         <button
-            class="flex justify-center self-end w-20 rounded-full px-3 transition transform translate-y-8 ease-in-out invisible group-hover:visible bg-red-500 text-white group-hover:translate-y-0"
-            @click="postsStore.deletePost(postId, categoryId)"> Delete </button>
-
-        <div @click="showPostDetails = true">
-
-            <div class="space-y-3 p-2">
-                <h3 class="font-semibold">
-                    {{ props.title }}
-                </h3>
-
-                <p class=" line-clamp-3 italic">
-                    {{ removeHtmlTag(props.content) }}
-                </p>
+            class="flex absolute justify-center p-1 self-end  transition transform translate-y-8 ease-in-out invisible group-hover:visible text-sm text-red-500 group-hover:translate-y-0"
+            @click="postsStore.deletePost(postId, categoryId)"><i class="fa-solid fa-trash"></i></button>
+        <div class="space-y-1" @click="showPostDetails = true">
+            <div class="flex justify-between items-center">
+                <h3 class="font-medium text-base">{{ props.title }}</h3>
             </div>
-            <div class="flex justify-between p-2">
-                <div class="rounded-full bg-blue-700 px-2 text-white">A</div>
-                <div>Comments</div>
-            </div>
+            <p class="text-base line-clamp-1 text-gray-500">{{ removeHtmlTag(props.content) }}</p>
         </div>
     </div>
+
 
     <div v-if="showPostDetails" id="dialog"
         class="fixed inset-0 size-auto max-h-none max-w-none overflow-y-auto bg-transparent backdrop:bg-transparent">
