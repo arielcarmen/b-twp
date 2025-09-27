@@ -1,6 +1,7 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { useToast } from 'vue-toastification'
+import { useCategoryStore } from './category'
 import Swal from 'sweetalert2'
 
 export const usePostsStore = defineStore(
@@ -74,7 +75,8 @@ export const usePostsStore = defineStore(
           } else {
             posts.value[idCat] = [newPost]
           }
-
+          const categoryStore = useCategoryStore()
+          await categoryStore.getCategories()
           toast.success('Post created successfully!')
         }
       } catch (error) {
@@ -141,14 +143,17 @@ export const usePostsStore = defineStore(
             })
 
             if (response.status == '400') {
-                toast.error('Bad request. Check your parameters')
+              toast.error('Bad request. Check your parameters')
               throw new Error(' Invalid query ')
             } else if (response.status == '500') {
-                toast.error('Could not delete post')
+              toast.error('Could not delete post')
               throw new Error('  Could not delete ressource  ')
             } else if (response.status == '200') {
               posts.value[idCat] = posts.value[idCat].filter((post) => post.id != id)
-              toast.success("Post deleted successfully")
+              toast.success('Post deleted successfully')
+
+              const categoryStore = useCategoryStore()
+              await categoryStore.getCategories()
             }
           } catch (error) {
             console.log(error)
