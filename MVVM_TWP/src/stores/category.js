@@ -7,7 +7,6 @@ export const useCategoryStore = defineStore(
   () => {
     const categories = ref([])
     const category = ref(null)
-    const error = ref(null)
     const isLoading = ref(false)
     const toast = useToast()
 
