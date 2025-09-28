@@ -43,10 +43,8 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
-import { usePostsStore } from '@/stores/posts'
 import PostDetails from './PostDetails.vue'
 
-const postsStore = usePostsStore()
 const showPostDetails = ref(false)
 
 const props = defineProps({
