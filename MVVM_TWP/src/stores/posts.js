@@ -92,6 +92,7 @@ export const usePostsStore = defineStore(
           body: JSON.stringify({
             title: post.title.toString(),
             content: post.content.toString(),
+            categories: post.categoryId,
             status: 'publish',
           }),
           headers: {
@@ -107,10 +108,16 @@ export const usePostsStore = defineStore(
           toast.error('Could not update your post')
           throw new Error('  Could not update ressource  ')
         } else if (response.status == '200') {
-          const index = posts.value[idCat].findIndex((oldPost) => oldPost.id == post.id)
-
-          posts.value[idCat][index] = await response.json()
+          if (post.categoryId == idCat) {
+            const index = posts.value[idCat].findIndex((oldPost) => oldPost.id == post.id)
+            posts.value[idCat][index] = await response.json()
+          } else {
+            posts.value[idCat] = posts.value[idCat].filter((oldPost) => oldPost.id != post.id)
+            posts.value[post.categoryId].unshift(await response.json())
+          }
           toast.success('Post updated successfully!')
+          const categoryStore = useCategoryStore()
+          await categoryStore.getCategories()
         }
       } catch (error) {
         console.log(error)
