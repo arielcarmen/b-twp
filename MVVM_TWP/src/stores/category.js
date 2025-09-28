@@ -120,11 +120,10 @@ export const useCategoryStore = defineStore(
         )
         if (responseCat.status == '403') {
           toast.error('Could not delete this category')
-          throw new Error('  Could not delete ressource  ')
         } else if (responseCat.status == '200') {
           toast.success('Category deleted successfully')
+          categories.value = categories.value.filter((c) => c.id !== catId)
         }
-        categories.value = categories.value.filter((c) => c.id !== catId)
       } catch (err) {
         console.log(err.message)
         toast.error('Cannot delete category. Check your internet connexion...')
