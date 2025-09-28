@@ -96,7 +96,6 @@ export const useCategoryStore = defineStore(
           },
         })
         const allPost = await response.json()
-        console.log(allPost)
 
         allPost.forEach(async (post) => {
           await fetch(`${import.meta.env.VITE_BASE_URL}/posts/${post.id}?force=true`, {
