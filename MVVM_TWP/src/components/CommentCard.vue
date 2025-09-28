@@ -1,5 +1,4 @@
 <script setup>
-import Swal from 'sweetalert2';
 import {ref} from "vue";
 import {useCommentStore} from "@/stores/comments.js";
 const commentStore = useCommentStore()
@@ -13,14 +12,6 @@ const props = defineProps({
 
 const isEditing = ref(false)
 const commentContent = ref(commentStore.reformatedContent(props.comment))
-const emit = defineEmits()
-
-function formatDate(commentDate) {
-  const date = new Date(commentDate)
-  const dayName = date.toLocaleDateString("en-US", { weekday: 'long' });
-  const monthName = date.toLocaleDateString("en-US", { month: 'long' });
-  return `${dayName}, ${monthName} ${date.getDate()} ${date.getFullYear()} at ${date.getHours()}:${date.getUTCMinutes() < 10 ? "0" + date.getUTCMinutes() : date.getUTCMinutes()}`
-}
 
 function dateInterval(commentDate){
   const today = new Date();
