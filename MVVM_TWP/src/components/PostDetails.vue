@@ -15,7 +15,7 @@
     <div class="bg-white w-full shadow-sm rounded-xl">
       <div v-if="!editable" class="rounded-xl p-4 space-y-5 w-full border-l-4 border-blue-700">
         <h3 class="bg-blue-700 rounded-full px-3 w-40 text-center text-white">
-          {{ 'cat' }}
+          {{ categoryName }}
         </h3>
         <h1 class=" text-left font-bold text-2xl">
           {{ post.title }}
@@ -36,9 +36,10 @@
       </div>
       <div v-else class="rounded-xl p-4 space-y-5 w-full border-l-4 border-orange-700">
 
-        <h3 class="bg-orange-500 rounded-full px-3 w-40 text-center text-white">
-          Category name
-        </h3>
+        <select v-model="post.categoryId" class="bg-orange-500 rounded-full py-1 px-3 w-40 text-center text-white"  name="categoryField" id="categoryField">        
+            <option   v-for="(category, index) in categoryStore.categories" :key="index" :value="category.id">{{ category.name }}</option>
+        </select>
+        
         <div class="flex flex-col space-y-2">
           <label for="title" class=" font-semibold text-xl">Title</label>
           <input name="title" type="text" v-model="post.title" class=" border border-gray-500 p-2">
@@ -67,6 +68,7 @@ import { useCategoryStore } from '@/stores/category.js'
 const categoryStore = useCategoryStore()
 const postsStore = usePostsStore()
 const editable = ref(false);
+const categoryName = ref("");
 const props = defineProps({
     postId: Number,
     categoryId: Number,
@@ -77,8 +79,11 @@ const props = defineProps({
 const post = ref({
     id: props.postId,
     title: props.title,
-    content: ""
+    content: "",
+    categoryId: props.categoryId
 })
+
+
 
 const removeHtmlTag = (withTag) => {
     let regex = /(<([^>]+)>)/ig;
@@ -91,11 +96,13 @@ const removeHtmlTag = (withTag) => {
 
 onMounted(() => {
     post.value.content = removeHtmlTag(props.content);
+    categoryName.value = categoryStore.categories.find(category => category.id == props.categoryId).name    
 })
 
 const cancel = () => {
     editable.value = !editable.value;
     post.value.title = props.title;
+    post.value.categoryId = props.categoryId
     post.value.content = removeHtmlTag(props.content);
 
 }
