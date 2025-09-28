@@ -32,7 +32,7 @@ const emit = defineEmits([
 ])
 
 const props = defineProps({
-   categoryId: Number 
+   categoryId: Number
 })
 const postsStore = usePostsStore()
 const post = ref({
@@ -44,7 +44,7 @@ const post = ref({
 const cancel = () => {
     post.value.title = "";
     post.value.content = "";
-    emit('cancel')    
+    emit('cancel')
 }
 
 const addPost = () => {
