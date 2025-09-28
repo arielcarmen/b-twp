@@ -5,7 +5,6 @@ import CommentCard from '@/components/CommentCard.vue'
 import { createPinia, setActivePinia } from 'pinia'
 import { useCommentStore } from '@/stores/comments.js'
 import { vi } from 'vitest';
-import { useToast } from 'vue-toastification'
 
 beforeAll(() => {
   const pinia = createPinia()
@@ -45,6 +44,7 @@ describe('Test about comments components and stores', () => {
     expect(store.comments).toEqual([{ id: 1, content: 'Test comment' }]);
   });
 
+  // eslint-disable-next-line vitest/no-commented-out-tests
   // it('should simulate error if API fetch fails', async () => {
   //   const store = useCommentStore();
   //   vi.spyOn(global, 'fetch').mockResolvedValueOnce({

@@ -110,7 +110,7 @@
         v-for="(category, index) in storeCategory.categories"
         :key="category.id"
       >
-        <Category :category_props="category" :color="getColor(index)" />
+        <CategoryComponent :category_props="category" :color="getColor(index)" />
       </div>
       <div
         class="addButton !bg-white/90 !w-[250px] shrink-0 py-4 px-7 rounded-xl right-10 text-base"
@@ -145,7 +145,7 @@
 </template>
 
 <script setup>
-import Category from '@/components/Category.vue'
+import CategoryComponent from '@/components/CategoryComponent.vue'
 import { useCategoryStore } from '@/stores/category'
 import { usePostsStore } from '../stores/posts'
 import { onMounted, ref } from 'vue'

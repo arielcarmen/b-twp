@@ -7,7 +7,6 @@ export const useCategoryStore = defineStore(
   () => {
     const categories = ref([])
     const category = ref(null)
-    const error = ref(null)
     const isLoading = ref(false)
     const toast = useToast()
 
@@ -41,14 +40,14 @@ export const useCategoryStore = defineStore(
           if (response.status === 400) {
             toast.error('This category already exists !')
           } else if (response.status === 500) {
-            toast.error('Category name is not correct !')
+            toast.error('CategoryComponent name is not correct !')
           } else {
             toast.error('Cannot add category. Check your internet connexion...')
           }
         } else {
           const newCategory = await response.json()
           categories.value.push(newCategory)
-          toast.success('Category added successfully')
+          toast.success('CategoryComponent added successfully')
         }
       } catch (err) {
         toast.error('Cannot add category. Check your internet connexion...')
@@ -69,7 +68,7 @@ export const useCategoryStore = defineStore(
           if (response.status === 400) {
             toast.error('This category already exists !')
           } else if (response.status === 500) {
-            toast.error('Category name is not correct !')
+            toast.error('CategoryComponent name is not correct !')
           } else {
             toast.error('Cannot add category. Check your internet connexion...')
           }
@@ -79,7 +78,7 @@ export const useCategoryStore = defineStore(
           if (index !== -1) {
             categories.value[index] = updatedCategory
           }
-          toast.success('Category updated successfully')
+          toast.success('CategoryComponent updated successfully')
         }
       } catch (err) {
         console.log(err.message)
@@ -96,7 +95,6 @@ export const useCategoryStore = defineStore(
           },
         })
         const allPost = await response.json()
-        console.log(allPost)
 
         allPost.forEach(async (post) => {
           await fetch(`${import.meta.env.VITE_BASE_URL}/posts/${post.id}?force=true`, {
@@ -121,7 +119,7 @@ export const useCategoryStore = defineStore(
         if (responseCat.status == '403') {
           toast.error('Could not delete this category')
         } else if (responseCat.status == '200') {
-          toast.success('Category deleted successfully')
+          toast.success('CategoryComponent deleted successfully')
           categories.value = categories.value.filter((c) => c.id !== catId)
         }
       } catch (err) {

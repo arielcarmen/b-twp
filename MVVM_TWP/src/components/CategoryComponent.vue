@@ -118,11 +118,8 @@ import { ref } from 'vue'
 import PostCard from './PostCard.vue'
 import PostForm from '@/components/PostForm.vue'
 import Swal from 'sweetalert2'
-import draggable from 'vuedraggable'
-import { useToast } from 'vue-toastification'
 
 const showPostForm = ref(false)
-const toast = useToast()
 
 const props = defineProps({
   category_props: Object,
