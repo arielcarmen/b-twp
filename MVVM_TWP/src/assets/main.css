@@ -2,14 +2,24 @@
   /* max-width: 1280px; */
   margin: 0 auto;
   background: url('/src/assets/wmremove-transformed.jpeg');
-  background-repeat: no-repeat;
   background-size: cover;
   overflow: auto hidden;
   /* background-color: #F6F5FA; */
   font-weight: normal;
-  height: 100vb;
-
+  height: 100vh !important;
   scrollbar-width: thin;
-  scrollbar-color: #f1f1f1 !important;
+  scrollbar-color: #11B6B3 transparent !important;
 
+}
+#app::-webkit-scrollbar {
+  width: 2px;
+  color: #1b9394;
+}
+.listPost::-webkit-scrollbar {
+  width: 1px;
+  color: #1b9394;
+}
+.listPost {
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff transparent;
 }

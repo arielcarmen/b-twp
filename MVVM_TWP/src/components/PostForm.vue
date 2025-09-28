@@ -33,7 +33,7 @@ const emit = defineEmits([
 ])
 
 const props = defineProps({
-   categoryId: Number 
+   categoryId: Number
 })
 const postsStore = usePostsStore()
 const post = ref({
@@ -51,7 +51,7 @@ onMounted(()=>{
 const cancel = () => {
     post.value.title = "";
     post.value.content = "";
-    emit('cancel')    
+    emit('cancel')
 }
 
 
