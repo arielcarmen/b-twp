@@ -1,35 +1,25 @@
-@import './base.css';
-
 #app {
-  max-width: 1280px;
+  /* max-width: 1280px; */
   margin: 0 auto;
-  padding: 2rem;
+  background: url('/src/assets/wmremove-transformed.jpeg');
+  background-size: cover;
+  overflow: auto hidden;
+  /* background-color: #F6F5FA; */
   font-weight: normal;
+  height: 100vh !important;
+  scrollbar-width: thin;
+  scrollbar-color: #11B6B3 transparent !important;
+
 }
-
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+#app::-webkit-scrollbar {
+  width: 2px;
+  color: #1b9394;
 }
-
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+.listPost::-webkit-scrollbar {
+  width: 1px;
+  color: #1b9394;
 }
-
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+.listPost {
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff transparent;
 }
