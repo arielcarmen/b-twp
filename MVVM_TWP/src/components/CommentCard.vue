@@ -12,6 +12,8 @@ const props = defineProps({
 
 const isEditing = ref(false)
 const commentContent = ref(commentStore.reformatedContent(props.comment))
+// eslint-disable-next-line vue/valid-define-emits
+const emit = defineEmits()
 
 function dateInterval(commentDate){
   const today = new Date();

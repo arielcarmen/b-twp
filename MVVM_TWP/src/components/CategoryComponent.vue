@@ -118,7 +118,6 @@ import { ref } from 'vue'
 import PostCard from './PostCard.vue'
 import PostForm from '@/components/PostForm.vue'
 import Swal from 'sweetalert2'
-import { useToast } from 'vue-toastification'
 
 const showPostForm = ref(false)
 

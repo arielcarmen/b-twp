@@ -36,10 +36,10 @@
       </div>
       <div v-else class="rounded-xl p-4 space-y-5 w-full border-l-4 border-orange-700">
 
-        <select v-model="post.categoryId" class="bg-orange-500 rounded-full py-1 px-3 w-40 text-center text-white"  name="categoryField" id="categoryField">        
+        <select v-model="post.categoryId" class="bg-orange-500 rounded-full py-1 px-3 w-40 text-center text-white"  name="categoryField" id="categoryField">
             <option   v-for="(category, index) in categoryStore.categories" :key="index" :value="category.id">{{ category.name }}</option>
         </select>
-        
+
         <div class="flex flex-col space-y-2">
           <label for="title" class=" font-semibold text-xl">Title</label>
           <input name="title" type="text" v-model="post.title" class=" border border-gray-500 p-2">
@@ -54,7 +54,7 @@
     </div>
 
   </div>
-  <Comments :post-id="props.postId"/>
+  <CommentsList :post-id="props.postId"/>
 </div>
 
 
@@ -63,7 +63,7 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { usePostsStore } from '@/stores/posts';
-import Comments from '@/components/Comments.vue'
+import CommentsList from '@/components/CommentsList.vue'
 import { useCategoryStore } from '@/stores/category.js'
 const categoryStore = useCategoryStore()
 const postsStore = usePostsStore()
@@ -96,7 +96,7 @@ const removeHtmlTag = (withTag) => {
 
 onMounted(() => {
     post.value.content = removeHtmlTag(props.content);
-    categoryName.value = categoryStore.categories.find(category => category.id == props.categoryId).name    
+    categoryName.value = categoryStore.categories.find(category => category.id == props.categoryId).name
 })
 
 const cancel = () => {
